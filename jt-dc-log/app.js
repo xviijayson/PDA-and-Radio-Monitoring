@@ -64,7 +64,7 @@ function receipt(e){
  <div class="l"><span>Team Leader:</span><span>${esc(e.leader)}</span></div><hr>
  <div class="l b"><span>PDA</span><span>${e.pda}</span></div><div class="l b"><span>RADIO</span><span>${e.radio}</span></div><div class="l b"><span>HIGH-VALUE</span><span>${e.hv}</span></div>${dv}${wb}
  <div class="sg"><div>${esc(e.by||'')}<br>Issued By</div><div>${esc(e.leader)}<br>Team Leader Signature</div></div>`;
- setTimeout(()=>window.print(),150);
+ window.print();
 }
 function dash(){
  const t=db.filter(x=>x.date===today());

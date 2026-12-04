@@ -30,10 +30,10 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
 input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--g);outline-offset:1px}
 .num{font-size:24px;font-weight:700;text-align:center}
-button{font:inherit;cursor:pointer;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;transition:filter .15s,transform .15s,box-shadow .15s}
+button{font:inherit;cursor:pointer;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;min-height:44px;transition:filter .15s,transform .15s,box-shadow .15s}
 button:hover{filter:brightness(.97);box-shadow:0 2px 7px rgba(0,0,0,.08)}
 button.p{background:var(--g);border-color:var(--g);color:#fff;font-weight:650}
-button.s{padding:4px 9px;font-size:13px}button.d{color:var(--bad)}
+button.s{padding:4px 9px;min-height:36px;font-size:13px}button.d{color:var(--bad)}
 .r{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-top:12px}.r>div{flex:1;min-width:140px}
 .sc{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{color:var(--mute);font-size:13px}
@@ -47,12 +47,12 @@ th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white
 #toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--g2);color:#fff;padding:10px 18px;border-radius:99px;opacity:0;transition:.25s;pointer-events:none}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 #rc{display:none}
-@media(max-width:600px){.top{padding:14px 16px}.brand{gap:11px}.brand img{height:42px}.brand h1{font-size:18px}.heading-icon{width:27px;height:27px}.clock{padding:6px 10px}.tabs{padding-left:12px;padding-right:12px}main{padding:16px 12px}.card{padding:14px}}
+@media(max-width:600px){.top{align-items:flex-start;padding:14px 16px}.brand{flex:1 1 100%;min-width:0;gap:11px}.brand>div{min-width:0}.brand h1{font-size:18px;overflow-wrap:anywhere}.brand img{height:42px}.heading-icon{width:27px;height:27px}.clock{min-width:0;padding:6px 10px;text-align:left}.tabs{padding-left:12px;padding-right:12px}.tabs button{min-height:44px;padding:10px 13px}main{padding:16px 12px}.card{padding:14px}.r{gap:8px}.r>div{flex:1 1 100%;min-width:0}.r>button{flex:1 1 calc(50% - 8px)}input,textarea{min-height:44px}}
 @media print{
-@page{size:4in 4in;margin:0}
-html,body{width:4in;height:4in;margin:0!important;background:#fff}body>*:not(#rc){display:none!important}
-#rc{display:block;width:4in;height:4in;padding:.12in .18in;color:#000;font:10px/1.2 "Courier New",monospace;overflow:hidden}
-#rc img{display:block;height:.42in;margin:0 auto 3px}#rc .c{text-align:center}
+@page{size:auto;margin:0}
+html,body{width:auto;height:auto;min-height:0;margin:0!important;background:#fff}body>*:not(#rc){display:none!important}
+#rc{display:block;width:4in;max-width:100%;height:auto;min-height:0;padding:.12in .18in;color:#000;font:10px/1.2 "Courier New",monospace;overflow:visible}
+#rc img{display:block;height:.42in;max-width:100%;margin:0 auto 3px}#rc .c{text-align:center}
 #rc hr{border:0;border-top:1px dashed #000;margin:5px 0}
 #rc .l{display:flex;justify-content:space-between;font-size:11px}#rc .b{font-size:13px;font-weight:700}
 #rc .sg{margin-top:12px;display:flex;gap:14px}#rc .sg div{flex:1;border-top:1px solid #000;text-align:center;font-size:8px;padding-top:2px}}
